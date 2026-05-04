@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Real Chess Move Generator</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="hero">
+        <p class="kicker">Algorithmic Engine</p>
+        <h1>Legal Move Chess Engine</h1>
+        <p class="subtitle">
+          Full legal move generation from board state (FEN), including checks,
+          castling, en passant, and promotions.
+        </p>
+        <p class="compat">
+          Experimental CSS mode (Chromium-focused): `if()`, style queries, and
+          `@function` are used when supported.
+        </p>
+      </header>
+
+      <section class="workspace">
+        <div class="board-shell">
+          <div
+            id="board"
+            class="board"
+            role="grid"
+            aria-label="Interactive chess board"
+          >
+            <button class="square dark" id="sq-a8" type="button" data-square="a8" role="gridcell" aria-label="a8"></button>
+            <button class="square light" id="sq-b8" type="button" data-square="b8" role="gridcell" aria-label="b8"></button>
+            <button class="square dark" id="sq-c8" type="button" data-square="c8" role="gridcell" aria-label="c8"></button>
+            <button class="square light" id="sq-d8" type="button" data-square="d8" role="gridcell" aria-label="d8"></button>
+            <button class="square dark" id="sq-e8" type="button" data-square="e8" role="gridcell" aria-label="e8"></button>
+            <button class="square light" id="sq-f8" type="button" data-square="f8" role="gridcell" aria-label="f8"></button>
+            <button class="square dark" id="sq-g8" type="button" data-square="g8" role="gridcell" aria-label="g8"></button>
+            <button class="square light" id="sq-h8" type="button" data-square="h8" role="gridcell" aria-label="h8"></button>
+            <button class="square light" id="sq-a7" type="button" data-square="a7" role="gridcell" aria-label="a7"></button>
+            <button class="square dark" id="sq-b7" type="button" data-square="b7" role="gridcell" aria-label="b7"></button>
+            <button class="square light" id="sq-c7" type="button" data-square="c7" role="gridcell" aria-label="c7"></button>
+            <button class="square dark" id="sq-d7" type="button" data-square="d7" role="gridcell" aria-label="d7"></button>
+            <button class="square light" id="sq-e7" type="button" data-square="e7" role="gridcell" aria-label="e7"></button>
+            <button class="square dark" id="sq-f7" type="button" data-square="f7" role="gridcell" aria-label="f7"></button>
+            <button class="square light" id="sq-g7" type="button" data-square="g7" role="gridcell" aria-label="g7"></button>
+            <button class="square dark" id="sq-h7" type="button" data-square="h7" role="gridcell" aria-label="h7"></button>
+            <button class="square dark" id="sq-a6" type="button" data-square="a6" role="gridcell" aria-label="a6"></button>
+            <button class="square light" id="sq-b6" type="button" data-square="b6" role="gridcell" aria-label="b6"></button>
+            <button class="square dark" id="sq-c6" type="button" data-square="c6" role="gridcell" aria-label="c6"></button>
+            <button class="square light" id="sq-d6" type="button" data-square="d6" role="gridcell" aria-label="d6"></button>
+            <button class="square dark" id="sq-e6" type="button" data-square="e6" role="gridcell" aria-label="e6"></button>
+            <button class="square light" id="sq-f6" type="button" data-square="f6" role="gridcell" aria-label="f6"></button>
+            <button class="square dark" id="sq-g6" type="button" data-square="g6" role="gridcell" aria-label="g6"></button>
+            <button class="square light" id="sq-h6" type="button" data-square="h6" role="gridcell" aria-label="h6"></button>
+            <button class="square light" id="sq-a5" type="button" data-square="a5" role="gridcell" aria-label="a5"></button>
+            <button class="square dark" id="sq-b5" type="button" data-square="b5" role="gridcell" aria-label="b5"></button>
+            <button class="square light" id="sq-c5" type="button" data-square="c5" role="gridcell" aria-label="c5"></button>
+            <button class="square dark" id="sq-d5" type="button" data-square="d5" role="gridcell" aria-label="d5"></button>
+            <button class="square light" id="sq-e5" type="button" data-square="e5" role="gridcell" aria-label="e5"></button>
+            <button class="square dark" id="sq-f5" type="button" data-square="f5" role="gridcell" aria-label="f5"></button>
+            <button class="square light" id="sq-g5" type="button" data-square="g5" role="gridcell" aria-label="g5"></button>
+            <button class="square dark" id="sq-h5" type="button" data-square="h5" role="gridcell" aria-label="h5"></button>
+            <button class="square dark" id="sq-a4" type="button" data-square="a4" role="gridcell" aria-label="a4"></button>
+            <button class="square light" id="sq-b4" type="button" data-square="b4" role="gridcell" aria-label="b4"></button>
+            <button class="square dark" id="sq-c4" type="button" data-square="c4" role="gridcell" aria-label="c4"></button>
+            <button class="square light" id="sq-d4" type="button" data-square="d4" role="gridcell" aria-label="d4"></button>
+            <button class="square dark" id="sq-e4" type="button" data-square="e4" role="gridcell" aria-label="e4"></button>
+            <button class="square light" id="sq-f4" type="button" data-square="f4" role="gridcell" aria-label="f4"></button>
+            <button class="square dark" id="sq-g4" type="button" data-square="g4" role="gridcell" aria-label="g4"></button>
+            <button class="square light" id="sq-h4" type="button" data-square="h4" role="gridcell" aria-label="h4"></button>
+            <button class="square light" id="sq-a3" type="button" data-square="a3" role="gridcell" aria-label="a3"></button>
+            <button class="square dark" id="sq-b3" type="button" data-square="b3" role="gridcell" aria-label="b3"></button>
+            <button class="square light" id="sq-c3" type="button" data-square="c3" role="gridcell" aria-label="c3"></button>
+            <button class="square dark" id="sq-d3" type="button" data-square="d3" role="gridcell" aria-label="d3"></button>
+            <button class="square light" id="sq-e3" type="button" data-square="e3" role="gridcell" aria-label="e3"></button>
+            <button class="square dark" id="sq-f3" type="button" data-square="f3" role="gridcell" aria-label="f3"></button>
+            <button class="square light" id="sq-g3" type="button" data-square="g3" role="gridcell" aria-label="g3"></button>
+            <button class="square dark" id="sq-h3" type="button" data-square="h3" role="gridcell" aria-label="h3"></button>
+            <button class="square dark" id="sq-a2" type="button" data-square="a2" role="gridcell" aria-label="a2"></button>
+            <button class="square light" id="sq-b2" type="button" data-square="b2" role="gridcell" aria-label="b2"></button>
+            <button class="square dark" id="sq-c2" type="button" data-square="c2" role="gridcell" aria-label="c2"></button>
+            <button class="square light" id="sq-d2" type="button" data-square="d2" role="gridcell" aria-label="d2"></button>
+            <button class="square dark" id="sq-e2" type="button" data-square="e2" role="gridcell" aria-label="e2"></button>
+            <button class="square light" id="sq-f2" type="button" data-square="f2" role="gridcell" aria-label="f2"></button>
+            <button class="square dark" id="sq-g2" type="button" data-square="g2" role="gridcell" aria-label="g2"></button>
+            <button class="square light" id="sq-h2" type="button" data-square="h2" role="gridcell" aria-label="h2"></button>
+            <button class="square light" id="sq-a1" type="button" data-square="a1" role="gridcell" aria-label="a1"></button>
+            <button class="square dark" id="sq-b1" type="button" data-square="b1" role="gridcell" aria-label="b1"></button>
+            <button class="square light" id="sq-c1" type="button" data-square="c1" role="gridcell" aria-label="c1"></button>
+            <button class="square dark" id="sq-d1" type="button" data-square="d1" role="gridcell" aria-label="d1"></button>
+            <button class="square light" id="sq-e1" type="button" data-square="e1" role="gridcell" aria-label="e1"></button>
+            <button class="square dark" id="sq-f1" type="button" data-square="f1" role="gridcell" aria-label="f1"></button>
+            <button class="square light" id="sq-g1" type="button" data-square="g1" role="gridcell" aria-label="g1"></button>
+            <button class="square dark" id="sq-h1" type="button" data-square="h1" role="gridcell" aria-label="h1"></button>
+          </div>
+        </div>
+
+        <aside class="panel">
+          <section class="status" aria-live="polite">
+            <p class="phase"></p>
+            <p class="line"></p>
+            <div class="stats-grid">
+              <div>
+                <span class="label">Side</span>
+                <span class="value value-side"></span>
+              </div>
+              <div>
+                <span class="label">Legal moves</span>
+                <span class="value value-legal"></span>
+              </div>
+              <div>
+                <span class="label">Last move</span>
+                <span class="value value-last"></span>
+              </div>
+              <div>
+                <span class="label">State</span>
+                <span class="value value-state"></span>
+              </div>
+            </div>
+          </section>
+
+          <section class="controls">
+            <h2>Controls</h2>
+            <label for="fen-input">FEN</label>
+            <input
+              id="fen-input"
+              type="text"
+              spellcheck="false"
+              value="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+            />
+            <div class="row">
+              <button id="load-fen" type="button">Load FEN</button>
+              <button id="start-pos" type="button">Start Position</button>
+            </div>
+            <div class="row">
+              <button id="undo" type="button">Undo</button>
+              <button id="engine-move" type="button">Engine Move</button>
+            </div>
+            <div class="row perft-row">
+              <button class="perft" data-depth="1" type="button">Perft 1</button>
+              <button class="perft" data-depth="2" type="button">Perft 2</button>
+              <button class="perft" data-depth="3" type="button">Perft 3</button>
+            </div>
+            <p class="fen-preview"></p>
+          </section>
+
+          <section class="moves">
+            <h2>Legal Moves</h2>
+            <div class="moves-list" id="moves-list">
+              <button class="move-slot" type="button" data-slot="0" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="1" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="2" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="3" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="4" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="5" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="6" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="7" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="8" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="9" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="10" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="11" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="12" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="13" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="14" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="15" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="16" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="17" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="18" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="19" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="20" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="21" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="22" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="23" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="24" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="25" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="26" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="27" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="28" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="29" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="30" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="31" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="32" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="33" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="34" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="35" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="36" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="37" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="38" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="39" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="40" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="41" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="42" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="43" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="44" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="45" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="46" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="47" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="48" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="49" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="50" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="51" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="52" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="53" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="54" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="55" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="56" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="57" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="58" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="59" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="60" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="61" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="62" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="63" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="64" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="65" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="66" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="67" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="68" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="69" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="70" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="71" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="72" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="73" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="74" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="75" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="76" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="77" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="78" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="79" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="80" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="81" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="82" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="83" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="84" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="85" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="86" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="87" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="88" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="89" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="90" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="91" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="92" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="93" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="94" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="95" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="96" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="97" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="98" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="99" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="100" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="101" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="102" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="103" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="104" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="105" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="106" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="107" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="108" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="109" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="110" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="111" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="112" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="113" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="114" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="115" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="116" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="117" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="118" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="119" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="120" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="121" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="122" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="123" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="124" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="125" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="126" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="127" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="128" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="129" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="130" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="131" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="132" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="133" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="134" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="135" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="136" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="137" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="138" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="139" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="140" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="141" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="142" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="143" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="144" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="145" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="146" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="147" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="148" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="149" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="150" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="151" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="152" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="153" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="154" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="155" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="156" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="157" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="158" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="159" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="160" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="161" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="162" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="163" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="164" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="165" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="166" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="167" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="168" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="169" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="170" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="171" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="172" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="173" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="174" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="175" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="176" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="177" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="178" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="179" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="180" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="181" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="182" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="183" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="184" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="185" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="186" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="187" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="188" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="189" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="190" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="191" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="192" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="193" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="194" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="195" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="196" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="197" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="198" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="199" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="200" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="201" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="202" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="203" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="204" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="205" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="206" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="207" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="208" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="209" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="210" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="211" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="212" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="213" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="214" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="215" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="216" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="217" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="218" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="219" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="220" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="221" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="222" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="223" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="224" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="225" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="226" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="227" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="228" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="229" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="230" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="231" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="232" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="233" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="234" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="235" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="236" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="237" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="238" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="239" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="240" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="241" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="242" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="243" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="244" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="245" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="246" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="247" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="248" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="249" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="250" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="251" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="252" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="253" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="254" data-active="no" data-from-selected="no"></button>
+              <button class="move-slot" type="button" data-slot="255" data-active="no" data-from-selected="no"></button>
+            </div>
+          </section>
+        </aside>
+      </section>
+
+      <footer class="note">
+        This version uses JavaScript for true legal-move generation. CSS remains
+        responsible for presentation and interaction styling.
+      </footer>
+    </main>
+
+    <script type="module" src="engine.js"></script>
+  </body>
+</html>

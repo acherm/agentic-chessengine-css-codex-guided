@@ -1,0 +1,6 @@
+
+# --- agentic-chessengine ignore (auto-added) ---
+node_modules/
+.parcel-cache/
+dist/
+build/
